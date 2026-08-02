@@ -6,14 +6,92 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		63403BF8301817C0001DBD73 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 63403BF7301817C0001DBD73 /* WidgetKit.framework */; };
+		63403BFA301817C0001DBD73 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 63403BF9301817C0001DBD73 /* SwiftUI.framework */; };
+		63403C0B301817C2001DBD73 /* DynamicIslandDemoWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 63403BF5301817C0001DBD73 /* DynamicIslandDemoWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		63403C09301817C2001DBD73 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 632FDC463016DDD80041F4F7 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 63403BF4301817C0001DBD73;
+			remoteInfo = DynamicIslandDemoWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		63403C0C301817C2001DBD73 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				63403C0B301817C2001DBD73 /* DynamicIslandDemoWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		632FDC4E3016DDD80041F4F7 /* Watchit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Watchit.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		63403BF5301817C0001DBD73 /* DynamicIslandDemoWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DynamicIslandDemoWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		63403BF7301817C0001DBD73 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		63403BF9301817C0001DBD73 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		63403C0F301817C2001DBD73 /* Exceptions for "DynamicIslandDemoWidget" folder in "DynamicIslandDemoWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 63403BF4301817C0001DBD73 /* DynamicIslandDemoWidgetExtension */;
+		};
+		63403C14301829C5001DBD73 /* Exceptions for "DynamicIslandDemoWidget" folder in "Watchit" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				DynamicIslandDemoWidgetLiveActivity.swift,
+			);
+			target = 632FDC4D3016DDD80041F4F7 /* Watchit */;
+		};
+		63403C1730190018001DBD73 /* Exceptions for "Watchit" folder in "Watchit" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 632FDC4D3016DDD80041F4F7 /* Watchit */;
+		};
+		638EA61A301ED41A007ACEB2 /* Exceptions for "Watchit" folder in "DynamicIslandDemoWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				CognizTheme.swift,
+				SessionIntents.swift,
+			);
+			target = 63403BF4301817C0001DBD73 /* DynamicIslandDemoWidgetExtension */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		632FDC503016DDD80041F4F7 /* Watchit */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				63403C1730190018001DBD73 /* Exceptions for "Watchit" folder in "Watchit" target */,
+				638EA61A301ED41A007ACEB2 /* Exceptions for "Watchit" folder in "DynamicIslandDemoWidgetExtension" target */,
+			);
 			path = Watchit;
+			sourceTree = "<group>";
+		};
+		63403BFB301817C0001DBD73 /* DynamicIslandDemoWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				63403C14301829C5001DBD73 /* Exceptions for "DynamicIslandDemoWidget" folder in "Watchit" target */,
+				63403C0F301817C2001DBD73 /* Exceptions for "DynamicIslandDemoWidget" folder in "DynamicIslandDemoWidgetExtension" target */,
+			);
+			path = DynamicIslandDemoWidget;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -26,6 +104,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		63403BF2301817C0001DBD73 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				63403BFA301817C0001DBD73 /* SwiftUI.framework in Frameworks */,
+				63403BF8301817C0001DBD73 /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -33,6 +120,8 @@
 			isa = PBXGroup;
 			children = (
 				632FDC503016DDD80041F4F7 /* Watchit */,
+				63403BFB301817C0001DBD73 /* DynamicIslandDemoWidget */,
+				63403BF6301817C0001DBD73 /* Frameworks */,
 				632FDC4F3016DDD80041F4F7 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,8 +130,18 @@
 			isa = PBXGroup;
 			children = (
 				632FDC4E3016DDD80041F4F7 /* Watchit.app */,
+				63403BF5301817C0001DBD73 /* DynamicIslandDemoWidgetExtension.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		63403BF6301817C0001DBD73 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				63403BF7301817C0001DBD73 /* WidgetKit.framework */,
+				63403BF9301817C0001DBD73 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -55,10 +154,12 @@
 				632FDC4A3016DDD80041F4F7 /* Sources */,
 				632FDC4B3016DDD80041F4F7 /* Frameworks */,
 				632FDC4C3016DDD80041F4F7 /* Resources */,
+				63403C0C301817C2001DBD73 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				63403C0A301817C2001DBD73 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				632FDC503016DDD80041F4F7 /* Watchit */,
@@ -69,6 +170,28 @@
 			productName = Watchit;
 			productReference = 632FDC4E3016DDD80041F4F7 /* Watchit.app */;
 			productType = "com.apple.product-type.application";
+		};
+		63403BF4301817C0001DBD73 /* DynamicIslandDemoWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 63403C10301817C2001DBD73 /* Build configuration list for PBXNativeTarget "DynamicIslandDemoWidgetExtension" */;
+			buildPhases = (
+				63403BF1301817C0001DBD73 /* Sources */,
+				63403BF2301817C0001DBD73 /* Frameworks */,
+				63403BF3301817C0001DBD73 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				63403BFB301817C0001DBD73 /* DynamicIslandDemoWidget */,
+			);
+			name = DynamicIslandDemoWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = DynamicIslandDemoWidgetExtension;
+			productReference = 63403BF5301817C0001DBD73 /* DynamicIslandDemoWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -81,6 +204,9 @@
 				LastUpgradeCheck = 2660;
 				TargetAttributes = {
 					632FDC4D3016DDD80041F4F7 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					63403BF4301817C0001DBD73 = {
 						CreatedOnToolsVersion = 26.6;
 					};
 				};
@@ -100,12 +226,20 @@
 			projectRoot = "";
 			targets = (
 				632FDC4D3016DDD80041F4F7 /* Watchit */,
+				63403BF4301817C0001DBD73 /* DynamicIslandDemoWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		632FDC4C3016DDD80041F4F7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		63403BF3301817C0001DBD73 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -122,7 +256,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		63403BF1301817C0001DBD73 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		63403C0A301817C2001DBD73 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 63403BF4301817C0001DBD73 /* DynamicIslandDemoWidgetExtension */;
+			targetProxy = 63403C09301817C2001DBD73 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		632FDC573016DDDA0041F4F7 /* Debug */ = {
@@ -256,6 +405,10 @@
 				DEVELOPMENT_TEAM = YJHP323J4U;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Watchit/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Cogniz;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -288,6 +441,10 @@
 				DEVELOPMENT_TEAM = YJHP323J4U;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Watchit/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Cogniz;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -303,6 +460,66 @@
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		63403C0D301817C2001DBD73 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = YJHP323J4U;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DynamicIslandDemoWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = DynamicIslandDemoWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.danielylee.Watchit.DynamicIslandDemoWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		63403C0E301817C2001DBD73 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = YJHP323J4U;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DynamicIslandDemoWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = DynamicIslandDemoWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.danielylee.Watchit.DynamicIslandDemoWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
@@ -327,6 +544,15 @@
 			buildConfigurations = (
 				632FDC5A3016DDDA0041F4F7 /* Debug */,
 				632FDC5B3016DDDA0041F4F7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		63403C10301817C2001DBD73 /* Build configuration list for PBXNativeTarget "DynamicIslandDemoWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				63403C0D301817C2001DBD73 /* Debug */,
+				63403C0E301817C2001DBD73 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
