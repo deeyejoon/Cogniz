@@ -13,7 +13,6 @@ The goal is not to force behavior change, but to encourage accountability.
 ## Features
 
 - Real-time screen time tracking
-- Live Activity support
 - Dynamic Island timer display
 - App usage awareness without forced interruptions
 - User-controlled decisions instead of hard restrictions
