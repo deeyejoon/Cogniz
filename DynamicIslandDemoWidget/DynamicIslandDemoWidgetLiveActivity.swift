@@ -34,7 +34,7 @@ struct DynamicIslandDemoWidgetLiveActivity: Widget {
 
                 Spacer()
 
-                Text(timerInterval: context.state.startTime...Date.distantFuture, countsDown: false)
+                Text("\(Text(timerInterval: context.state.startTime...Date.distantFuture, countsDown: false))")
                     .font(.system(.title3, design: .rounded).weight(.semibold))
                     .monospacedDigit()
                     .foregroundStyle(Color.cognizAccent)
@@ -68,7 +68,7 @@ struct DynamicIslandDemoWidgetLiveActivity: Widget {
                 }
 
                 DynamicIslandExpandedRegion(.trailing) {
-                    Text(timerInterval: context.state.startTime...Date.distantFuture, countsDown: false)
+                    Text("\(Text(timerInterval: context.state.startTime...Date.distantFuture, countsDown: false))")
                         .font(.system(.title2, design: .rounded).weight(.bold))
                         .monospacedDigit()
                         .foregroundStyle(Color.cognizAccent)
@@ -97,15 +97,15 @@ struct DynamicIslandDemoWidgetLiveActivity: Widget {
 
             } compactLeading: {
                 Image(systemName: "hourglass")
-                    .font(.system(size: 14, weight: .medium))
+                    .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(Color.cognizAccent)
 
             } compactTrailing: {
                 Text(timerInterval: context.state.startTime...Date.distantFuture, countsDown: false)
-                    .font(.system(.caption, design: .rounded).weight(.semibold))
+                    .font(.system(size: 11, weight: .semibold, design: .rounded))
                     .monospacedDigit()
                     .foregroundStyle(Color.cognizAccent)
-                    .frame(width: 48)
+                    .frame(width: 42)
 
             } minimal: {
                 Image(systemName: "hourglass")

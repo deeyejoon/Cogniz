@@ -2,6 +2,7 @@ import AppIntents
 import ActivityKit
 import UIKit
 
+//Triggered via shortcuts and starts sessions for respective apps without opening the apps themselves
 struct StartYouTubeSessionIntent: LiveActivityIntent {
     static var title: LocalizedStringResource = "Start YouTube Session"
     static var description = IntentDescription("Starts a live timer for YouTube.")
@@ -26,6 +27,20 @@ struct StartInstagramSessionIntent: LiveActivityIntent {
     }
 }
 
+struct StartNetflixSessionIntent: LiveActivityIntent {
+    static var title: LocalizedStringResource = "Start Netflix Session"
+    static var description = IntentDescription("Starts a live timer for Netflix.")
+    static var openAppWhenRun: Bool = false
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        await startSession(appName: "Netflix")
+        return .result()
+    }
+}
+
+
+//Calculates time spent in the active app session, updates total time in userdata, and clears active session state, and ends any running dynamic island or live activity widgets immediately
 struct EndSessionIntent: LiveActivityIntent {
     static var title: LocalizedStringResource = "End Cogniz Session"
     static var description = IntentDescription("Ends the live timer.")
@@ -52,12 +67,14 @@ struct EndSessionIntent: LiveActivityIntent {
     }
 }
 
+//helper function that returns date in standard 2000-01-30 format for tracking calendar days and 24 hour periods
 private func todayKey() -> String {
     let formatter = DateFormatter()
     formatter.dateFormat = "yyyy-MM-dd"
     return formatter.string(from: Date())
 }
 
+//If current day is different from lastresetday then the screentime values reset to 0!
 private func resetIfNewDay() {
     let today = todayKey()
     let lastResetDay = UserDefaults.standard.string(forKey: "lastResetDay") ?? ""
@@ -72,6 +89,7 @@ private func resetIfNewDay() {
     UserDefaults.standard.set(today, forKey: "lastResetDay")
 }
 
+//validates that the app toggle switches actually function, calls reset for new days, haptic feedback (optional), ends active live activities to prevent duplicate timers, sets timer to existign elapsed times until daily reset.
 @MainActor
 func startSession(appName: String) async {
     UserDefaults.standard.set(Date().timeIntervalSinceReferenceDate, forKey: "debug_lastStartAttempt")
@@ -118,6 +136,7 @@ func startSession(appName: String) async {
     }
 }
 
+//registers the apps shortcuts with the system
 struct WatchitShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(
@@ -130,6 +149,12 @@ struct WatchitShortcuts: AppShortcutsProvider {
             intent: StartInstagramSessionIntent(),
             phrases: ["Start Instagram session in \(.applicationName)"],
             shortTitle: "Start Instagram Session",
+            systemImageName: "timer"
+        )
+        AppShortcut(
+            intent: StartNetflixSessionIntent(),
+            phrases: ["Start Netflix session in \(.applicationName)"],
+            shortTitle: "Start Netflix Session",
             systemImageName: "timer"
         )
         AppShortcut(
