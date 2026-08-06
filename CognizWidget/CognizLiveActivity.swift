@@ -3,16 +3,16 @@ import WidgetKit
 import SwiftUI
 import AppIntents
 
-struct DynamicIslandDemoWidgetAttributes: ActivityAttributes {
+struct CognizWidgetAttributes: ActivityAttributes {
     public struct ContentState: Codable, Hashable {
         var startTime: Date
     }
     var appName: String
 }
 
-struct DynamicIslandDemoWidgetLiveActivity: Widget {
+struct CognizLiveActivity: Widget {
     var body: some WidgetConfiguration {
-        ActivityConfiguration(for: DynamicIslandDemoWidgetAttributes.self) { context in
+        ActivityConfiguration(for: CognizWidgetAttributes.self) { context in
             HStack(spacing: 14) {
                 ZStack {
                     Circle()

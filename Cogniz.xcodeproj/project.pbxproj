@@ -9,7 +9,7 @@
 /* Begin PBXBuildFile section */
 		63403BF8301817C0001DBD73 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 63403BF7301817C0001DBD73 /* WidgetKit.framework */; };
 		63403BFA301817C0001DBD73 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 63403BF9301817C0001DBD73 /* SwiftUI.framework */; };
-		63403C0B301817C2001DBD73 /* DynamicIslandDemoWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 63403BF5301817C0001DBD73 /* DynamicIslandDemoWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		63403C0B301817C2001DBD73 /* CognizWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 63403BF5301817C0001DBD73 /* CognizWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -29,7 +29,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				63403C0B301817C2001DBD73 /* DynamicIslandDemoWidgetExtension.appex in Embed Foundation Extensions */,
+				63403C0B301817C2001DBD73 /* CognizWidget.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -37,61 +37,61 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		632FDC4E3016DDD80041F4F7 /* Watchit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Watchit.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		63403BF5301817C0001DBD73 /* DynamicIslandDemoWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DynamicIslandDemoWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		632FDC4E3016DDD80041F4F7 /* Cogniz.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Cogniz.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		63403BF5301817C0001DBD73 /* CognizWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CognizWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		63403BF7301817C0001DBD73 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		63403BF9301817C0001DBD73 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		63403C0F301817C2001DBD73 /* Exceptions for "DynamicIslandDemoWidget" folder in "DynamicIslandDemoWidgetExtension" target */ = {
+		63403C0F301817C2001DBD73 /* Exceptions for "CognizWidget" folder in "CognizWidget" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
 			);
-			target = 63403BF4301817C0001DBD73 /* DynamicIslandDemoWidgetExtension */;
+			target = 63403BF4301817C0001DBD73 /* CognizWidget */;
 		};
-		63403C14301829C5001DBD73 /* Exceptions for "DynamicIslandDemoWidget" folder in "Watchit" target */ = {
+		63403C14301829C5001DBD73 /* Exceptions for "CognizWidget" folder in "Cogniz" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				DynamicIslandDemoWidgetLiveActivity.swift,
+				CognizLiveActivity.swift,
 			);
-			target = 632FDC4D3016DDD80041F4F7 /* Watchit */;
+			target = 632FDC4D3016DDD80041F4F7 /* Cogniz */;
 		};
-		63403C1730190018001DBD73 /* Exceptions for "Watchit" folder in "Watchit" target */ = {
+		63403C1730190018001DBD73 /* Exceptions for "Cogniz" folder in "Cogniz" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
 			);
-			target = 632FDC4D3016DDD80041F4F7 /* Watchit */;
+			target = 632FDC4D3016DDD80041F4F7 /* Cogniz */;
 		};
-		638EA61A301ED41A007ACEB2 /* Exceptions for "Watchit" folder in "DynamicIslandDemoWidgetExtension" target */ = {
+		638EA61A301ED41A007ACEB2 /* Exceptions for "Cogniz" folder in "CognizWidget" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				CognizTheme.swift,
 				SessionIntents.swift,
 			);
-			target = 63403BF4301817C0001DBD73 /* DynamicIslandDemoWidgetExtension */;
+			target = 63403BF4301817C0001DBD73 /* CognizWidget */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		632FDC503016DDD80041F4F7 /* Watchit */ = {
+		632FDC503016DDD80041F4F7 /* Cogniz */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				63403C1730190018001DBD73 /* Exceptions for "Watchit" folder in "Watchit" target */,
-				638EA61A301ED41A007ACEB2 /* Exceptions for "Watchit" folder in "DynamicIslandDemoWidgetExtension" target */,
+				63403C1730190018001DBD73 /* Exceptions for "Cogniz" folder in "Cogniz" target */,
+				638EA61A301ED41A007ACEB2 /* Exceptions for "Cogniz" folder in "CognizWidget" target */,
 			);
-			path = Watchit;
+			path = Cogniz;
 			sourceTree = "<group>";
 		};
-		63403BFB301817C0001DBD73 /* DynamicIslandDemoWidget */ = {
+		63403BFB301817C0001DBD73 /* CognizWidget */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				63403C14301829C5001DBD73 /* Exceptions for "DynamicIslandDemoWidget" folder in "Watchit" target */,
-				63403C0F301817C2001DBD73 /* Exceptions for "DynamicIslandDemoWidget" folder in "DynamicIslandDemoWidgetExtension" target */,
+				63403C14301829C5001DBD73 /* Exceptions for "CognizWidget" folder in "Cogniz" target */,
+				63403C0F301817C2001DBD73 /* Exceptions for "CognizWidget" folder in "CognizWidget" target */,
 			);
-			path = DynamicIslandDemoWidget;
+			path = CognizWidget;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -119,8 +119,8 @@
 		632FDC453016DDD80041F4F7 = {
 			isa = PBXGroup;
 			children = (
-				632FDC503016DDD80041F4F7 /* Watchit */,
-				63403BFB301817C0001DBD73 /* DynamicIslandDemoWidget */,
+				632FDC503016DDD80041F4F7 /* Cogniz */,
+				63403BFB301817C0001DBD73 /* CognizWidget */,
 				63403BF6301817C0001DBD73 /* Frameworks */,
 				632FDC4F3016DDD80041F4F7 /* Products */,
 			);
@@ -129,8 +129,8 @@
 		632FDC4F3016DDD80041F4F7 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				632FDC4E3016DDD80041F4F7 /* Watchit.app */,
-				63403BF5301817C0001DBD73 /* DynamicIslandDemoWidgetExtension.appex */,
+				632FDC4E3016DDD80041F4F7 /* Cogniz.app */,
+				63403BF5301817C0001DBD73 /* CognizWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -147,9 +147,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		632FDC4D3016DDD80041F4F7 /* Watchit */ = {
+		632FDC4D3016DDD80041F4F7 /* Cogniz */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 632FDC593016DDDA0041F4F7 /* Build configuration list for PBXNativeTarget "Watchit" */;
+			buildConfigurationList = 632FDC593016DDDA0041F4F7 /* Build configuration list for PBXNativeTarget "Cogniz" */;
 			buildPhases = (
 				632FDC4A3016DDD80041F4F7 /* Sources */,
 				632FDC4B3016DDD80041F4F7 /* Frameworks */,
@@ -162,18 +162,18 @@
 				63403C0A301817C2001DBD73 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				632FDC503016DDD80041F4F7 /* Watchit */,
+				632FDC503016DDD80041F4F7 /* Cogniz */,
 			);
-			name = Watchit;
+			name = Cogniz;
 			packageProductDependencies = (
 			);
 			productName = Watchit;
-			productReference = 632FDC4E3016DDD80041F4F7 /* Watchit.app */;
+			productReference = 632FDC4E3016DDD80041F4F7 /* Cogniz.app */;
 			productType = "com.apple.product-type.application";
 		};
-		63403BF4301817C0001DBD73 /* DynamicIslandDemoWidgetExtension */ = {
+		63403BF4301817C0001DBD73 /* CognizWidget */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 63403C10301817C2001DBD73 /* Build configuration list for PBXNativeTarget "DynamicIslandDemoWidgetExtension" */;
+			buildConfigurationList = 63403C10301817C2001DBD73 /* Build configuration list for PBXNativeTarget "CognizWidget" */;
 			buildPhases = (
 				63403BF1301817C0001DBD73 /* Sources */,
 				63403BF2301817C0001DBD73 /* Frameworks */,
@@ -184,13 +184,13 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				63403BFB301817C0001DBD73 /* DynamicIslandDemoWidget */,
+				63403BFB301817C0001DBD73 /* CognizWidget */,
 			);
-			name = DynamicIslandDemoWidgetExtension;
+			name = CognizWidget;
 			packageProductDependencies = (
 			);
 			productName = DynamicIslandDemoWidgetExtension;
-			productReference = 63403BF5301817C0001DBD73 /* DynamicIslandDemoWidgetExtension.appex */;
+			productReference = 63403BF5301817C0001DBD73 /* CognizWidget.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
@@ -211,7 +211,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 632FDC493016DDD80041F4F7 /* Build configuration list for PBXProject "Watchit" */;
+			buildConfigurationList = 632FDC493016DDD80041F4F7 /* Build configuration list for PBXProject "Cogniz" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -225,8 +225,8 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				632FDC4D3016DDD80041F4F7 /* Watchit */,
-				63403BF4301817C0001DBD73 /* DynamicIslandDemoWidgetExtension */,
+				632FDC4D3016DDD80041F4F7 /* Cogniz */,
+				63403BF4301817C0001DBD73 /* CognizWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -268,7 +268,7 @@
 /* Begin PBXTargetDependency section */
 		63403C0A301817C2001DBD73 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 63403BF4301817C0001DBD73 /* DynamicIslandDemoWidgetExtension */;
+			target = 63403BF4301817C0001DBD73 /* CognizWidget */;
 			targetProxy = 63403C09301817C2001DBD73 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -476,8 +476,8 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = YJHP323J4U;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = DynamicIslandDemoWidget/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = DynamicIslandDemoWidget;
+				INFOPLIST_FILE = CognizWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = CognizWidget;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -506,8 +506,8 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = YJHP323J4U;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = DynamicIslandDemoWidget/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = DynamicIslandDemoWidget;
+				INFOPLIST_FILE = CognizWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = CognizWidget;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -530,7 +530,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		632FDC493016DDD80041F4F7 /* Build configuration list for PBXProject "Watchit" */ = {
+		632FDC493016DDD80041F4F7 /* Build configuration list for PBXProject "Cogniz" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				632FDC573016DDDA0041F4F7 /* Debug */,
@@ -539,7 +539,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		632FDC593016DDDA0041F4F7 /* Build configuration list for PBXNativeTarget "Watchit" */ = {
+		632FDC593016DDDA0041F4F7 /* Build configuration list for PBXNativeTarget "Cogniz" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				632FDC5A3016DDDA0041F4F7 /* Debug */,
@@ -548,7 +548,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		63403C10301817C2001DBD73 /* Build configuration list for PBXNativeTarget "DynamicIslandDemoWidgetExtension" */ = {
+		63403C10301817C2001DBD73 /* Build configuration list for PBXNativeTarget "CognizWidget" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				63403C0D301817C2001DBD73 /* Debug */,
