@@ -17,9 +17,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "63403BF4301817C0001DBD73"
-               BuildableName = "DynamicIslandDemoWidgetExtension.appex"
-               BlueprintName = "DynamicIslandDemoWidgetExtension"
-               ReferencedContainer = "container:Watchit.xcodeproj">
+               BuildableName = "CognizWidget.appex"
+               BlueprintName = "CognizWidget"
+               ReferencedContainer = "container:Cogniz.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
          <BuildActionEntry
@@ -31,9 +31,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "632FDC4D3016DDD80041F4F7"
-               BuildableName = "Watchit.app"
-               BlueprintName = "Watchit"
-               ReferencedContainer = "container:Watchit.xcodeproj">
+               BuildableName = "Cogniz.app"
+               BlueprintName = "Cogniz"
+               ReferencedContainer = "container:Cogniz.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -63,9 +63,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "632FDC4D3016DDD80041F4F7"
-            BuildableName = "Watchit.app"
-            BlueprintName = "Watchit"
-            ReferencedContainer = "container:Watchit.xcodeproj">
+            BuildableName = "Cogniz.app"
+            BlueprintName = "Cogniz"
+            ReferencedContainer = "container:Cogniz.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
       <EnvironmentVariables>
@@ -99,9 +99,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "632FDC4D3016DDD80041F4F7"
-            BuildableName = "Watchit.app"
-            BlueprintName = "Watchit"
-            ReferencedContainer = "container:Watchit.xcodeproj">
+            BuildableName = "Cogniz.app"
+            BlueprintName = "Cogniz"
+            ReferencedContainer = "container:Cogniz.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

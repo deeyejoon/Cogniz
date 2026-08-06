@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct WatchitApp: App {
+struct CognizApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()

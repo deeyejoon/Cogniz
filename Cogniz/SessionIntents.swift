@@ -60,7 +60,7 @@ struct EndSessionIntent: LiveActivityIntent {
             UserDefaults.standard.removeObject(forKey: "activeSessionApp")
         }
 
-        for activity in Activity<DynamicIslandDemoWidgetAttributes>.activities {
+        for activity in Activity<CognizWidgetAttributes>.activities {
             await activity.end(nil, dismissalPolicy: .immediate)
         }
         return .result()
@@ -110,7 +110,7 @@ func startSession(appName: String) async {
 
     UINotificationFeedbackGenerator().notificationOccurred(.success)
 
-    for activity in Activity<DynamicIslandDemoWidgetAttributes>.activities {
+    for activity in Activity<CognizWidgetAttributes>.activities {
         await activity.end(nil, dismissalPolicy: .immediate)
     }
 
@@ -121,8 +121,8 @@ func startSession(appName: String) async {
 
     let displayedStartTime = Date().addingTimeInterval(-accumulatedSoFar)
 
-    let attributes = DynamicIslandDemoWidgetAttributes(appName: appName)
-    let state = DynamicIslandDemoWidgetAttributes.ContentState(startTime: displayedStartTime)
+    let attributes = CognizWidgetAttributes(appName: appName)
+    let state = CognizWidgetAttributes.ContentState(startTime: displayedStartTime)
 
     do {
         _ = try Activity.request(
@@ -137,7 +137,7 @@ func startSession(appName: String) async {
 }
 
 //registers the apps shortcuts with the system
-struct WatchitShortcuts: AppShortcutsProvider {
+struct CognizShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(
             intent: StartYouTubeSessionIntent(),
