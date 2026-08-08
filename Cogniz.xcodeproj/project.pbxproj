@@ -405,7 +405,7 @@
 				DEVELOPMENT_TEAM = YJHP323J4U;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Watchit/Info.plist;
+				INFOPLIST_FILE = Cogniz/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Cogniz;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
@@ -441,7 +441,7 @@
 				DEVELOPMENT_TEAM = YJHP323J4U;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Watchit/Info.plist;
+				INFOPLIST_FILE = Cogniz/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Cogniz;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
