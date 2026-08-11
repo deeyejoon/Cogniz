@@ -86,7 +86,6 @@ struct ContentView: View {
                         masterToggleCard
                         totalsSection
                         appsSection
-                        debugSection
                     }
                     .padding(20)
                 }
@@ -346,35 +345,6 @@ struct ContentView: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 14)
-    }
-
-    private var debugSection: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Button {
-                withAnimation { showDebug.toggle() }
-            } label: {
-                HStack {
-                    Text("Developer Info")
-                        .font(.system(.caption, design: .monospaced))
-                    Spacer()
-                    Image(systemName: showDebug ? "chevron.up" : "chevron.down")
-                        .font(.system(size: 10))
-                }
-                .foregroundStyle(Color.cognizTextSecondary)
-            }
-
-            if showDebug {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(debugLastStartAttempt > 0
-                         ? "Last start: \(Date(timeIntervalSinceReferenceDate: debugLastStartAttempt).formatted(date: .omitted, time: .standard))"
-                         : "Last start: never")
-                    Text("Last result: \(debugLastStartResult)")
-                }
-                .font(.system(.caption2, design: .monospaced))
-                .foregroundStyle(Color.cognizTextSecondary.opacity(0.7))
-            }
-        }
-        .padding(.top, 8)
     }
 }
 
