@@ -2,10 +2,15 @@ import AppIntents
 import ActivityKit
 import UIKit
 
-//Triggered via shortcuts and starts sessions for respective apps without opening the apps themselves
+// MARK: - Start Intents
+
 struct StartYouTubeSessionIntent: LiveActivityIntent {
-    static var title: LocalizedStringResource = "Start YouTube Session"
-    static var description = IntentDescription("Starts a live timer for YouTube.")
+    static var title: LocalizedStringResource =
+        "Start YouTube Session"
+
+    static var description =
+        IntentDescription("Starts a live timer for YouTube.")
+
     static var openAppWhenRun: Bool = false
 
     @MainActor
@@ -16,8 +21,12 @@ struct StartYouTubeSessionIntent: LiveActivityIntent {
 }
 
 struct StartInstagramSessionIntent: LiveActivityIntent {
-    static var title: LocalizedStringResource = "Start Instagram Session"
-    static var description = IntentDescription("Starts a live timer for Instagram.")
+    static var title: LocalizedStringResource =
+        "Start Instagram Session"
+
+    static var description =
+        IntentDescription("Starts a live timer for Instagram.")
+
     static var openAppWhenRun: Bool = false
 
     @MainActor
@@ -28,8 +37,12 @@ struct StartInstagramSessionIntent: LiveActivityIntent {
 }
 
 struct StartNetflixSessionIntent: LiveActivityIntent {
-    static var title: LocalizedStringResource = "Start Netflix Session"
-    static var description = IntentDescription("Starts a live timer for Netflix.")
+    static var title: LocalizedStringResource =
+        "Start Netflix Session"
+
+    static var description =
+        IntentDescription("Starts a live timer for Netflix.")
+
     static var openAppWhenRun: Bool = false
 
     @MainActor
@@ -39,127 +52,274 @@ struct StartNetflixSessionIntent: LiveActivityIntent {
     }
 }
 
+// MARK: - End Session
 
-//Calculates time spent in the active app session, updates total time in userdata, and clears active session state, and ends any running dynamic island or live activity widgets immediately
 struct EndSessionIntent: LiveActivityIntent {
-    static var title: LocalizedStringResource = "End Cogniz Session"
-    static var description = IntentDescription("Ends the live timer.")
+    static var title: LocalizedStringResource =
+        "End Cogniz Session"
+
+    static var description =
+        IntentDescription("Ends the live timer.")
+
     static var openAppWhenRun: Bool = false
 
     @MainActor
     func perform() async throws -> some IntentResult {
-        if let activeApp = UserDefaults.standard.string(forKey: "activeSessionApp") {
-            let realStartRaw = UserDefaults.standard.double(forKey: "realSessionStart_\(activeApp)")
-            if realStartRaw > 0 {
-                let realStart = Date(timeIntervalSinceReferenceDate: realStartRaw)
-                let elapsed = Date().timeIntervalSince(realStart)
-                let accumulatedKey = "accumulated_\(activeApp)"
-                let previousAccumulated = UserDefaults.standard.double(forKey: accumulatedKey)
-                UserDefaults.standard.set(previousAccumulated + elapsed, forKey: accumulatedKey)
-            }
-            UserDefaults.standard.removeObject(forKey: "activeSessionApp")
-        }
+        endActiveSession()
+        await endLiveActivities()
 
-        for activity in Activity<CognizWidgetAttributes>.activities {
-            await activity.end(nil, dismissalPolicy: .immediate)
-        }
         return .result()
     }
 }
 
-//helper function that returns date in standard 2000-01-30 format for tracking calendar days and 24 hour periods
+// MARK: - Session Helpers
+
 private func todayKey() -> String {
     let formatter = DateFormatter()
     formatter.dateFormat = "yyyy-MM-dd"
     return formatter.string(from: Date())
 }
 
-//If current day is different from lastresetday then the screentime values reset to 0!
 private func resetIfNewDay() {
     let today = todayKey()
-    let lastResetDay = UserDefaults.standard.string(forKey: "lastResetDay") ?? ""
-    guard lastResetDay != today else { return }
+    let lastResetDay =
+        UserDefaults.standard.string(
+            forKey: "lastResetDay"
+        ) ?? ""
 
-    if let data = UserDefaults.standard.data(forKey: "trackedAppsData"),
-       let apps = try? JSONDecoder().decode([String].self, from: data) {
-        for app in apps {
-            UserDefaults.standard.set(0.0, forKey: "accumulated_\(app)")
-        }
-    }
-    UserDefaults.standard.set(today, forKey: "lastResetDay")
-}
-
-//validates that the app toggle switches actually function, calls reset for new days, haptic feedback (optional), ends active live activities to prevent duplicate timers, sets timer to existign elapsed times until daily reset.
-@MainActor
-func startSession(appName: String) async {
-    UserDefaults.standard.set(Date().timeIntervalSinceReferenceDate, forKey: "debug_lastStartAttempt")
-    UserDefaults.standard.set("intent fired with appName: '\(appName)'", forKey: "debug_lastStartResult")
-
-    guard UserDefaults.standard.bool(forKey: "isTimerEnabled") else {
-        UserDefaults.standard.set("blocked: master timer toggle is OFF", forKey: "debug_lastStartResult")
+    guard lastResetDay != today else {
         return
     }
 
+    if let data = UserDefaults.standard.data(
+        forKey: "trackedAppsData"
+    ),
+       let apps = try? JSONDecoder().decode(
+        [String].self,
+        from: data
+       ) {
+        for app in apps {
+            UserDefaults.standard.set(
+                0.0,
+                forKey: "accumulated_\(app)"
+            )
+        }
+    }
+
+    UserDefaults.standard.set(
+        today,
+        forKey: "lastResetDay"
+    )
+}
+
+@MainActor
+private func endActiveSession() {
+    guard let activeApp =
+        UserDefaults.standard.string(
+            forKey: "activeSessionApp"
+        )
+    else {
+        return
+    }
+
+    let realStartRaw =
+        UserDefaults.standard.double(
+            forKey: "realSessionStart_\(activeApp)"
+        )
+
+    if realStartRaw > 0 {
+        let realStart =
+            Date(
+                timeIntervalSinceReferenceDate:
+                    realStartRaw
+            )
+
+        let elapsed =
+            Date().timeIntervalSince(realStart)
+
+        let accumulatedKey =
+            "accumulated_\(activeApp)"
+
+        let previousAccumulated =
+            UserDefaults.standard.double(
+                forKey: accumulatedKey
+            )
+
+        UserDefaults.standard.set(
+            previousAccumulated + max(0, elapsed),
+            forKey: accumulatedKey
+        )
+    }
+
+    UserDefaults.standard.removeObject(
+        forKey: "activeSessionApp"
+    )
+
+    UserDefaults.standard.removeObject(
+        forKey: "realSessionStart_\(activeApp)"
+    )
+}
+
+@MainActor
+private func endLiveActivities() async {
+    for activity
+        in Activity<CognizWidgetAttributes>.activities {
+        await activity.end(
+            nil,
+            dismissalPolicy: .immediate
+        )
+    }
+}
+
+// MARK: - Start Session
+
+@MainActor
+func startSession(appName: String) async {
+    UserDefaults.standard.set(
+        Date().timeIntervalSinceReferenceDate,
+        forKey: "debug_lastStartAttempt"
+    )
+
+    UserDefaults.standard.set(
+        "intent fired with appName: '\(appName)'",
+        forKey: "debug_lastStartResult"
+    )
+
+    // The global isTimerEnabled check has intentionally
+    // been removed. Each app now controls its own timer.
+
     let enabledKey = "enabled_\(appName)"
-    guard UserDefaults.standard.bool(forKey: enabledKey) else {
-        UserDefaults.standard.set("blocked: '\(appName)' toggle is OFF", forKey: "debug_lastStartResult")
+
+    guard UserDefaults.standard.bool(
+        forKey: enabledKey
+    ) else {
+        UserDefaults.standard.set(
+            "blocked: '\(appName)' toggle is OFF",
+            forKey: "debug_lastStartResult"
+        )
         return
     }
 
     resetIfNewDay()
 
-    UINotificationFeedbackGenerator().notificationOccurred(.success)
-
-    for activity in Activity<CognizWidgetAttributes>.activities {
-        await activity.end(nil, dismissalPolicy: .immediate)
+    // If another app is currently active, close that
+    // session before starting the new one.
+    if let activeApp =
+        UserDefaults.standard.string(
+            forKey: "activeSessionApp"
+        ),
+       activeApp != appName {
+        endActiveSession()
     }
 
-    let accumulatedSoFar = UserDefaults.standard.double(forKey: "accumulated_\(appName)")
+    await endLiveActivities()
 
-    UserDefaults.standard.set(Date().timeIntervalSinceReferenceDate, forKey: "realSessionStart_\(appName)")
-    UserDefaults.standard.set(appName, forKey: "activeSessionApp")
+    UINotificationFeedbackGenerator()
+        .notificationOccurred(.success)
 
-    let displayedStartTime = Date().addingTimeInterval(-accumulatedSoFar)
+    let accumulatedSoFar =
+        UserDefaults.standard.double(
+            forKey: "accumulated_\(appName)"
+        )
 
-    let attributes = CognizWidgetAttributes(appName: appName)
-    let state = CognizWidgetAttributes.ContentState(startTime: displayedStartTime)
+    let now = Date()
+
+    UserDefaults.standard.set(
+        now.timeIntervalSinceReferenceDate,
+        forKey: "realSessionStart_\(appName)"
+    )
+
+    UserDefaults.standard.set(
+        appName,
+        forKey: "activeSessionApp"
+    )
+
+    // The Live Activity starts at the beginning of the
+    // day's accumulated time so that the displayed timer
+    // represents the app's total time for today.
+    let displayedStartTime =
+        now.addingTimeInterval(-accumulatedSoFar)
+
+    let attributes =
+        CognizWidgetAttributes(
+            appName: appName
+        )
+
+    let state =
+        CognizWidgetAttributes.ContentState(
+            startTime: displayedStartTime
+        )
 
     do {
         _ = try Activity.request(
             attributes: attributes,
-            content: .init(state: state, staleDate: nil)
+            content: .init(
+                state: state,
+                staleDate: nil
+            )
         )
-        UserDefaults.standard.set("success", forKey: "debug_lastStartResult")
+
+        UserDefaults.standard.set(
+            "success",
+            forKey: "debug_lastStartResult"
+        )
     } catch {
-        UserDefaults.standard.set("error: \(error)", forKey: "debug_lastStartResult")
-        UINotificationFeedbackGenerator().notificationOccurred(.error)
+        UserDefaults.standard.set(
+            "error: \(error)",
+            forKey: "debug_lastStartResult"
+        )
+
+        // Don't leave a session recorded as active if
+        // the Live Activity failed to start.
+        UserDefaults.standard.removeObject(
+            forKey: "activeSessionApp"
+        )
+
+        UserDefaults.standard.removeObject(
+            forKey: "realSessionStart_\(appName)"
+        )
+
+        UINotificationFeedbackGenerator()
+            .notificationOccurred(.error)
     }
 }
 
-//registers the apps shortcuts with the system
+// MARK: - Shortcuts
+
 struct CognizShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(
             intent: StartYouTubeSessionIntent(),
-            phrases: ["Start YouTube session in \(.applicationName)"],
+            phrases: [
+                "Start YouTube session with \(.applicationName)"
+            ],
             shortTitle: "Start YouTube Session",
             systemImageName: "timer"
         )
+
         AppShortcut(
             intent: StartInstagramSessionIntent(),
-            phrases: ["Start Instagram session in \(.applicationName)"],
+            phrases: [
+                "Start Instagram session with \(.applicationName)"
+            ],
             shortTitle: "Start Instagram Session",
             systemImageName: "timer"
         )
+
         AppShortcut(
             intent: StartNetflixSessionIntent(),
-            phrases: ["Start Netflix session in \(.applicationName)"],
+            phrases: [
+                "Start Netflix session with \(.applicationName)"
+            ],
             shortTitle: "Start Netflix Session",
             systemImageName: "timer"
         )
+
         AppShortcut(
             intent: EndSessionIntent(),
-            phrases: ["End session in \(.applicationName)"],
+            phrases: [
+                "End Cogniz session with \(.applicationName)"
+            ],
             shortTitle: "End Session",
             systemImageName: "timer"
         )

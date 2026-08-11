@@ -102,10 +102,10 @@ struct CognizLiveActivity: Widget {
 
             } compactTrailing: {
                 Text(timerInterval: context.state.startTime...Date.distantFuture, countsDown: false)
-                    .font(.system(size: 11, weight: .semibold, design: .rounded))
+                    .font(.system(size: 10, weight: .semibold, design: .rounded))
                     .monospacedDigit()
                     .foregroundStyle(Color.cognizAccent)
-                    .frame(width: 42)
+                    .frame(width: 50)
 
             } minimal: {
                 Image(systemName: "hourglass")
